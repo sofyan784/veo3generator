@@ -1,0 +1,5 @@
+{
+  "name": "VEO 3 Video Generator",
+  "description": "Generate high-quality, multi-scene videos from text and image prompts using VEO.",
+  "requestFramePermissions": []
+}
