@@ -6,16 +6,29 @@ from typing import Any, List
 import streamlit as st
 from PIL import Image
 
-from .gemini_service import (
-    validate_api_key,
-    edit_image,
-    generate_image,
-    change_image_aspect_ratio,
-    generate_video_prompt,
-    generate_video_prompt_from_image,
-    generate_video,
-)
-from .translations import t
+try:
+    from .gemini_service import (
+        validate_api_key,
+        edit_image,
+        generate_image,
+        change_image_aspect_ratio,
+        generate_video_prompt,
+        generate_video_prompt_from_image,
+        generate_video,
+    )
+    from .translations import t
+except ImportError:
+    # Fallback when executed as a script via `streamlit run python_app/app.py`
+    from python_app.gemini_service import (
+        validate_api_key,
+        edit_image,
+        generate_image,
+        change_image_aspect_ratio,
+        generate_video_prompt,
+        generate_video_prompt_from_image,
+        generate_video,
+    )
+    from python_app.translations import t
 
 
 st.set_page_config(page_title="VEO Video Generator 3.0", layout="wide")
